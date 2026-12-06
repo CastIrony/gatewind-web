@@ -354,15 +354,19 @@ function start() {
   const sizeNow = () => ({ width: canvas.clientWidth, height: canvas.clientHeight });
   const signature = () => JSON.stringify([[...route.links].sort(), [...route.lockCounts], [...route.userWalls].sort(), [...route.userWallLockCounts], route.hintCount]);
 
-  // On a phone the room is allowed to be taller than the screen (the page scrolls), so a tall room still fills the
-  // width instead of shrinking to fit the height.
+  // The room is as big as fits: the width, or what the height leaves once the title and buttons are counted (with a
+  // little kept back for a browser's own bars), so the buttons stay on screen.
   const stage = $('stage');
   function fitStage() {
-    const margin = 12, wide = stage.clientWidth;
-    const cell = (wide - 2 * margin) / (puzzle.columns + 1.3);
+    const main = stage.parentElement, style = getComputedStyle(main);
+    const others = [...main.children].filter((c) => c !== stage && !c.hidden && c.id !== 'paper');
+    const gap = parseFloat(style.rowGap) || 0;
+    const chrome = others.reduce((sum, c) => sum + c.offsetHeight + gap, gap)
+      + parseFloat(style.paddingTop) + parseFloat(style.paddingBottom);
+    const margin = 12, cell = (stage.clientWidth - 2 * margin) / (puzzle.columns + 1.3);
     const wanted = cell * (puzzle.rows + 1.3) + 2 * margin;
-    const allowed = window.innerWidth < 700 ? 2.2 * window.innerHeight : 0;
-    stage.style.minHeight = Math.max(280, Math.min(wanted, allowed)) + 'px';
+    const available = window.innerHeight - chrome - 56;
+    stage.style.minHeight = Math.max(280, Math.min(wanted, available)) + 'px';
   }
 
   function render() {

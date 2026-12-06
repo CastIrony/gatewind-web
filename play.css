@@ -14,13 +14,16 @@
 }
 * { box-sizing: border-box; }
 html, body { height: 100%; margin: 0; }
+/* The page itself never scrolls or bounces; `main` does, if it has to. */
+html, body { overflow: hidden; overscroll-behavior: none; }
+html { background: var(--paper); }
 body {
   background: var(--paper); color: var(--ink);
   font-family: ui-serif, "New York", "Iowan Old Style", Georgia, serif;
   -webkit-text-size-adjust: 100%; overscroll-behavior: none;
 }
 main {
-  min-height: 100%; max-width: 640px; margin: 0 auto;
+  height: 100%; overflow-y: auto; overscroll-behavior: none; max-width: 640px; margin: 0 auto;
   padding: max(6px, env(safe-area-inset-top)) 16px max(8px, env(safe-area-inset-bottom));
   display: flex; flex-direction: column; align-items: center; gap: 4px;
 }

@@ -367,7 +367,7 @@ function start() {
     const wanted = cell * (puzzle.rows + 1.3) + 2 * margin;
     // Safari on a phone floats its toolbar over the bottom of the page without telling the page, so keep that clear.
     const bars = matchMedia('(pointer: coarse)').matches ? 150 : 24;
-    const available = (window.visualViewport ? Math.min(window.innerHeight, window.visualViewport.height) : window.innerHeight) - chrome - bars;
+    const available = main.clientHeight - chrome - bars;
     stage.style.minHeight = Math.max(280, Math.min(wanted, available)) + 'px';
   }
 

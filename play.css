@@ -21,18 +21,18 @@ body {
 }
 main {
   min-height: 100%; max-width: 640px; margin: 0 auto;
-  padding: max(12px, env(safe-area-inset-top)) 16px max(18px, env(safe-area-inset-bottom));
-  display: flex; flex-direction: column; align-items: center; gap: 12px;
+  padding: max(6px, env(safe-area-inset-top)) 16px max(8px, env(safe-area-inset-bottom));
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
 }
-header { text-align: center; padding-top: 8px; }
-h1 { margin: 0 0 4px; font-size: clamp(2.2rem, 9vw, 3rem); font-weight: 900; line-height: 1.1; letter-spacing: .005em; }
-#status { margin: 0; min-height: 2.6em; color: var(--soft); font-weight: 600; font-size: 1.05rem; }
+header { text-align: center; padding-top: 0; }
+h1 { margin: 0 0 4px; font-size: clamp(1.8rem, 7vw, 2.4rem); font-weight: 900; line-height: 1.1; letter-spacing: .005em; }
+#status { margin: 0; min-height: 1.3em; color: var(--soft); font-weight: 600; font-size: .95rem; line-height: 1.3; }
 #stage { flex: 1 1 auto; width: 100%; min-height: 280px; position: relative; }
 #board { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; user-select: none; -webkit-user-select: none; }
-#controls { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 10px; }
-#buttons { display: flex; justify-content: center; gap: 22px; }
+#controls { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+#buttons { display: flex; justify-content: center; gap: 18px; }
 #buttons button {
-  display: flex; flex-direction: column; align-items: center; gap: 3px; min-width: 68px; padding: 2px 4px;
+  display: flex; flex-direction: column; align-items: center; gap: 1px; min-width: 60px; padding: 0 4px;
   font: inherit; background: none; border: 0; border-radius: 12px; cursor: pointer; color: inherit;
   -webkit-tap-highlight-color: transparent; touch-action: manipulation;
 }
@@ -40,12 +40,12 @@ h1 { margin: 0 0 4px; font-size: clamp(2.2rem, 9vw, 3rem); font-weight: 900; lin
 #buttons button:disabled { opacity: .35; cursor: default; }
 #buttons button.idle:not(:disabled) { opacity: .55; }
 #buttons button.away { opacity: 0; pointer-events: none; transition: opacity .2s; }
-#buttons .glyph { position: relative; width: 45px; height: 55px; display: grid; place-items: center; }
-#buttons .glyph svg { position: absolute; margin: auto; inset: 0; transition: transform .35s cubic-bezier(.3,1.4,.6,1), opacity .2s; }
+#buttons .glyph { position: relative; width: 32px; height: 40px; display: grid; place-items: center; }
+#buttons .glyph svg { position: absolute; margin: auto; inset: 0; width: 100%; height: 100%; transition: transform .35s cubic-bezier(.3,1.4,.6,1), opacity .2s; }
 #hint .close { opacity: 0; transform: scale(.4) rotate(-90deg); }
 #hint.closing .close { opacity: 1; transform: none; }
 #hint.closing .bulb { opacity: 0; transform: scale(.4) rotate(90deg); }
-.caption { font-size: 1rem; font-weight: 600; line-height: 1.2; }
+.caption { font-size: .85rem; font-weight: 600; line-height: 1.2; }
 .restart-fill { fill: var(--restart); } .restart-edge { stroke: var(--restart-edge); } .restart-text { color: var(--restart-edge); }
 .kept-fill { fill: var(--kept); } .kept-edge { stroke: var(--kept-edge); } .kept-text { color: var(--kept-edge); }
 .bulb path.kept-edge:last-of-type { stroke: var(--kept-edge); }
@@ -65,15 +65,17 @@ h1 { margin: 0 0 4px; font-size: clamp(2.2rem, 9vw, 3rem); font-weight: 900; lin
 }
 #hint-card h2 { margin: 0 0 4px; font-size: 1.1rem; font-weight: 700; }
 #hint-card p { margin: 0; font-size: 1rem; line-height: 1.35; }
-.link, #restart { font: inherit; font-weight: 600; background: none; border: 0; color: var(--soft); cursor: pointer; padding: 4px 8px; text-decoration: underline; text-underline-offset: 3px; }
+.link, #restart { font: inherit; font-weight: 600; background: none; border: 0; color: var(--soft); cursor: pointer; padding: 2px 8px; font-size: .85rem; text-decoration: underline; text-underline-offset: 3px; }
 #again {
   font: inherit; font-weight: 700; font-size: 1.15rem; color: var(--on-ink); background: var(--ink); border: 0;
   border-radius: 999px; padding: 14px 44px; cursor: pointer; width: min(100%, 360px);
 }
 #again:active { opacity: .8; transform: scale(.985); }
 #problem { text-align: center; }
-#rules { width: 100%; max-width: 420px; color: var(--soft); }
-#rules summary { cursor: pointer; text-align: center; font-weight: 600; }
+#footer { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; column-gap: 12px; }
+#rules { color: var(--soft); font-size: .85rem; }
+#rules[open] { flex-basis: 100%; max-width: 420px; }
+#rules summary { cursor: pointer; text-align: center; font-weight: 600; padding: 2px 8px; }
 #rules ol { padding-left: 1.4em; line-height: 1.5; }
 
 /* The paper texture over everything, blended with overlay so mid-gray leaves the colors alone. */

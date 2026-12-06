@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <title>Gatewind</title>
-<link rel="stylesheet" href="play.css">
+<link rel="stylesheet" href="play.css?v=3">
 </head>
 <body>
 <div id="paper" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -57,9 +57,10 @@
       </button>
     </div>
     <button id="again" type="button" hidden>Play again</button>
-    <button id="restart" type="button">Start over</button>
   </div>
   <p id="problem" hidden>This puzzle link doesn't work. Ask for a new one.</p>
+  <div id="footer">
+  <button id="restart" type="button">Start over</button>
   <details id="rules">
     <summary>How to play</summary>
     <ol>
@@ -71,9 +72,10 @@
       <li>Hint takes the next logical step and explains it, and puts right a mistake it finds.</li>
     </ol>
   </details>
+  </div>
 </main>
-<script src="rules.js"></script>
-<script src="hints.js"></script>
-<script src="play.js"></script>
+<script src="rules.js?v=3"></script>
+<script src="hints.js?v=3"></script>
+<script src="play.js?v=3"></script>
 </body>
 </html>

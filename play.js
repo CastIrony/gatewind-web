@@ -340,6 +340,7 @@ function start() {
   const context = canvas.getContext('2d');
   const puzzle = G.decodePuzzle(location.hash.replace(/^#/, ''));
   if (!puzzle) {
+    if (!location.hash.replace(/^#/, '')) $('problem').textContent = 'Open a puzzle link shared from the Gatewind app to play it here.';
     $('problem').hidden = false;
     $('stage').hidden = true;
     $('controls').hidden = true;

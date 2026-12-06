@@ -82,3 +82,5 @@ h1 { margin: 0 0 4px; font-size: clamp(2.2rem, 9vw, 3rem); font-weight: 900; lin
 #paper i:nth-child(1) { background: var(--mottle) 0 0 / 100% 100%; opacity: calc(var(--grain-strength) * .8); }
 #paper i:nth-child(2) { background: var(--bump) 0 0 / var(--texel) var(--texel); opacity: calc(var(--grain-strength) * .6); }
 #paper i:nth-child(3) { background: var(--grain) 0 0 / var(--texel) var(--texel); opacity: var(--grain-strength); }
+
+[hidden] { display: none !important; }

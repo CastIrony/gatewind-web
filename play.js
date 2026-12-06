@@ -286,12 +286,7 @@ function paper() {
     const canvas = document.createElement('canvas');
     canvas.width = width;
     canvas.height = height;
-    const help = $('help');
-  const showHelp = (on) => { help.hidden = !on; (on ? $('help-close') : $('help-open')).focus(); };
-  $('help-open').addEventListener('click', () => showHelp(true));
-  $('help-close').addEventListener('click', () => showHelp(false));
-  window.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !help.hidden) showHelp(false); });
-  const context = canvas.getContext('2d');
+    const context = canvas.getContext('2d');
     const data = context.createImageData(width, height);
     for (let i = 0; i < width * height; i++) data.data.set([pixels[i], pixels[i], pixels[i], 255], i * 4);
     context.putImageData(data, 0, 0);
@@ -342,6 +337,11 @@ function start() {
   paper();
   const $ = (id) => document.getElementById(id);
   const canvas = $('board'), status = $('status'), title = document.querySelector('h1');
+  const help = $('help');
+  const showHelp = (on) => { help.hidden = !on; (on ? $('help-close') : $('help-open')).focus(); };
+  $('help-open').addEventListener('click', () => showHelp(true));
+  $('help-close').addEventListener('click', () => showHelp(false));
+  window.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !help.hidden) showHelp(false); });
   const context = canvas.getContext('2d');
   const puzzle = G.decodePuzzle(location.hash.replace(/^#/, ''));
   if (!puzzle) {

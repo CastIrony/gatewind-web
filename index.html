@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Gatewind</title>
+<link rel="stylesheet" href="play.css">
+</head>
+<body>
+<div id="paper" aria-hidden="true"><i></i><i></i><i></i></div>
+<main>
+  <header>
+    <h1>Gatewind</h1>
+    <p id="status" aria-live="polite">Draw one path through every cell, in one gate and out another.</p>
+  </header>
+  <div id="stage"><canvas id="board" aria-label="Puzzle board"></canvas></div>
+  <div id="controls">
+    <div id="hint-card" role="button" tabindex="0" aria-label="Dismiss hint" hidden><h2></h2><p></p></div>
+    <div id="buttons">
+      <!-- Revert: tap to discard what isn't locked; press and hold to start over. -->
+      <button id="revert" type="button" aria-label="Discard unlocked drawing. Press and hold to restart the puzzle.">
+        <span class="glyph"><svg viewBox="0 0 31 31" width="39" height="39" aria-hidden="true">
+          <circle cx="15.5" cy="15.5" r="14" class="restart-fill restart-edge" stroke-width="3"/>
+          <path d="M11.5 9.5 L7 14 L11.5 18.5 M7.5 14 H19 a4.5 4.5 0 0 1 0 9 H12.5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg></span>
+        <span class="caption restart-text">Revert</span>
+      </button>
+      <!-- Hint: the lightbulb, which turns into an X while a hint is showing. -->
+      <button id="hint" type="button" aria-label="Hint">
+        <span class="glyph">
+          <svg class="bulb" viewBox="0 0 30 36" width="37.5" height="45" aria-hidden="true">
+            <path d="M10.6 24 C10.6 19.5 6.2 16.8 6.2 11.8 A8.8 8.8 0 0 1 23.8 11.8 C23.8 16.8 19.4 19.5 19.4 24 Z" class="kept-fill kept-edge" stroke-width="2.4" stroke-linejoin="round"/>
+            <path d="M10.8 24 L11.6 29.4 Q11.9 30.8 13.2 30.8 L16.8 30.8 Q18.1 30.8 18.4 29.4 L19.2 24 M19.5 26.6 L10.5 27.9" fill="none" class="kept-edge" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="12.1" cy="7.9" r="2.3" fill="#fff"/>
+          </svg>
+          <svg class="close" viewBox="0 0 31 31" width="39" height="39" aria-hidden="true">
+            <circle cx="15.5" cy="15.5" r="14" class="kept-fill kept-edge" stroke-width="3"/>
+            <path d="M10.5 10.5 L20.5 20.5 M20.5 10.5 L10.5 20.5" fill="none" stroke="#3d2900" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="caption kept-text">Hint</span>
+      </button>
+      <!-- Lock: locks the draft; when everything is locked, unlocks it instead. -->
+      <button id="lock" type="button">
+        <span class="glyph"><svg viewBox="0 0 36 44" width="45" height="55" aria-hidden="true">
+          <g transform="translate(3 6)">
+            <path class="shackle shut" d="M9.5 15 L9.5 10 A5.5 5.5 0 0 1 20.5 10 L20.5 15" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path class="shackle ajar" d="M9.5 15 L9.5 6 A5.5 5.5 0 0 1 20.5 6 L20.5 11" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect class="body-edge" x="3" y="15" width="24" height="19" rx="4.5"/>
+            <rect class="body-fill" x="5.4" y="17.4" width="19.2" height="14.2" rx="2.1"/>
+            <circle cx="15" cy="23.3" r="2.3" fill="#fff"/>
+            <rect x="13.8" y="24" width="2.4" height="5.5" rx="1" fill="#fff"/>
+          </g>
+        </svg></span>
+        <span class="caption">Lock</span>
+      </button>
+    </div>
+    <button id="again" type="button" hidden>Play again</button>
+    <button id="restart" type="button">Start over</button>
+  </div>
+  <p id="problem" hidden>This puzzle link doesn't work. Ask for a new one.</p>
+  <details id="rules">
+    <summary>How to play</summary>
+    <ol>
+      <li>Drag from cell to cell to draw a path. Drag back over it to erase.</li>
+      <li>The path enters the room through one gate and leaves through another.</li>
+      <li>It visits every cell exactly once, never crossing itself or a wall.</li>
+      <li>Scribble back and forth along an edge to note a wall there, and again to take it away.</li>
+      <li>Lock what you're sure of: Revert then discards only the rest. Press and hold Revert to start over.</li>
+      <li>Hint takes the next logical step and explains it, and puts right a mistake it finds.</li>
+    </ol>
+  </details>
+</main>
+<script src="rules.js"></script>
+<script src="hints.js"></script>
+<script src="play.js"></script>
+</body>
+</html>

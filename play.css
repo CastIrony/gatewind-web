@@ -1,0 +1,84 @@
+/* The app's look: grey-blue paper with a visible grain, black serif titles, ink-colored buttons. The colors are
+   the app's color sets (PaperBackground, TextInk, OnInk) in light and dark. */
+:root {
+  --paper: #cccccc; --ink: #404040; --on-ink: #eeeeee; --soft: #404040a6;
+  --grain-strength: .55;
+  --restart: #d93330; --restart-edge: #801212; --kept: #e6ad24; --kept-edge: #734f08;
+  --route: #4578cc; --route-edge: #1a3375; --locked: #5c5c5c; --locked-edge: #404040;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --paper: #2d2d2d; --ink: #dedede; --on-ink: #1f1f1f; --soft: #dedeDEa6; --grain-strength: .275;
+    --restart: #f0544d; --restart-edge: #ffbdb3; --kept: #e0ad33; --kept-edge: #f7d273;
+    --route: #4c88ee; --route-edge: #93bbfa; --locked: #b4b4b4; --locked-edge: #d0d0d0; }
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  background: var(--paper); color: var(--ink);
+  font-family: ui-serif, "New York", "Iowan Old Style", Georgia, serif;
+  -webkit-text-size-adjust: 100%; overscroll-behavior: none;
+}
+main {
+  min-height: 100%; max-width: 640px; margin: 0 auto;
+  padding: max(12px, env(safe-area-inset-top)) 16px max(18px, env(safe-area-inset-bottom));
+  display: flex; flex-direction: column; align-items: center; gap: 12px;
+}
+header { text-align: center; padding-top: 8px; }
+h1 { margin: 0 0 4px; font-size: clamp(2.2rem, 9vw, 3rem); font-weight: 900; line-height: 1.1; letter-spacing: .005em; }
+#status { margin: 0; min-height: 2.6em; color: var(--soft); font-weight: 600; font-size: 1.05rem; }
+#stage { flex: 1 1 auto; width: 100%; min-height: 280px; position: relative; }
+#board { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; user-select: none; -webkit-user-select: none; }
+#controls { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+#buttons { display: flex; justify-content: center; gap: 22px; }
+#buttons button {
+  display: flex; flex-direction: column; align-items: center; gap: 3px; min-width: 68px; padding: 2px 4px;
+  font: inherit; background: none; border: 0; border-radius: 12px; cursor: pointer; color: inherit;
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+}
+#buttons button:active:not(:disabled) { opacity: .6; }
+#buttons button:disabled { opacity: .35; cursor: default; }
+#buttons button.idle:not(:disabled) { opacity: .55; }
+#buttons button.away { opacity: 0; pointer-events: none; transition: opacity .2s; }
+#buttons .glyph { position: relative; width: 45px; height: 55px; display: grid; place-items: center; }
+#buttons .glyph svg { position: absolute; margin: auto; inset: 0; transition: transform .35s cubic-bezier(.3,1.4,.6,1), opacity .2s; }
+#hint .close { opacity: 0; transform: scale(.4) rotate(-90deg); }
+#hint.closing .close { opacity: 1; transform: none; }
+#hint.closing .bulb { opacity: 0; transform: scale(.4) rotate(90deg); }
+.caption { font-size: 1rem; font-weight: 600; line-height: 1.2; }
+.restart-fill { fill: var(--restart); } .restart-edge { stroke: var(--restart-edge); } .restart-text { color: var(--restart-edge); }
+.kept-fill { fill: var(--kept); } .kept-edge { stroke: var(--kept-edge); } .kept-text { color: var(--kept-edge); }
+.bulb path.kept-edge:last-of-type { stroke: var(--kept-edge); }
+
+/* The lock: blue with its shackle up when it offers to lock, dark gray and shut when it offers to unlock. */
+#lock .body-edge { fill: var(--route-edge); } #lock .body-fill { fill: var(--route); } #lock .shackle { stroke: var(--route-edge); }
+#lock .shut { display: none; }
+#lock.locked .shut { display: inline; } #lock.locked .ajar { display: none; }
+#lock.locked .body-edge { fill: var(--locked-edge); } #lock.locked .body-fill { fill: var(--locked); } #lock.locked .shackle { stroke: var(--locked-edge); }
+#lock .caption { color: var(--route-edge); } #lock.locked .caption { color: var(--locked-edge); }
+
+/* A hint's card: the hint's gold over frosted paper. Tap it to put it away. */
+#hint-card {
+  width: min(100%, 520px); padding: 12px 16px; border-radius: 20px; cursor: pointer; color: var(--kept-edge);
+  background: color-mix(in srgb, var(--kept) 22%, transparent); border: 3px solid color-mix(in srgb, var(--kept) 50%, transparent);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); max-height: 32vh; overflow: auto;
+}
+#hint-card h2 { margin: 0 0 4px; font-size: 1.1rem; font-weight: 700; }
+#hint-card p { margin: 0; font-size: 1rem; line-height: 1.35; }
+.link, #restart { font: inherit; font-weight: 600; background: none; border: 0; color: var(--soft); cursor: pointer; padding: 4px 8px; text-decoration: underline; text-underline-offset: 3px; }
+#again {
+  font: inherit; font-weight: 700; font-size: 1.15rem; color: var(--on-ink); background: var(--ink); border: 0;
+  border-radius: 999px; padding: 14px 44px; cursor: pointer; width: min(100%, 360px);
+}
+#again:active { opacity: .8; transform: scale(.985); }
+#problem { text-align: center; }
+#rules { width: 100%; max-width: 420px; color: var(--soft); }
+#rules summary { cursor: pointer; text-align: center; font-weight: 600; }
+#rules ol { padding-left: 1.4em; line-height: 1.5; }
+
+/* The paper texture over everything, blended with overlay so mid-gray leaves the colors alone. */
+#paper { position: fixed; inset: 0; z-index: 10; pointer-events: none; mix-blend-mode: overlay; }
+#paper i { position: absolute; inset: 0; display: block; }
+#paper i:nth-child(1) { background: var(--mottle) 0 0 / 100% 100%; opacity: calc(var(--grain-strength) * .8); }
+#paper i:nth-child(2) { background: var(--bump) 0 0 / var(--texel) var(--texel); opacity: calc(var(--grain-strength) * .6); }
+#paper i:nth-child(3) { background: var(--grain) 0 0 / var(--texel) var(--texel); opacity: var(--grain-strength); }

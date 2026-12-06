@@ -68,18 +68,13 @@ h1 { margin: 0 0 4px; font-size: clamp(1.8rem, 7vw, 2.4rem); font-weight: 900; l
 }
 #hint-card h2 { margin: 0 0 4px; font-size: 1.1rem; font-weight: 700; }
 #hint-card p { margin: 0; font-size: 1rem; line-height: 1.35; }
-.link, #restart { font: inherit; font-weight: 600; background: none; border: 0; color: var(--soft); cursor: pointer; padding: 2px 8px; font-size: .85rem; text-decoration: underline; text-underline-offset: 3px; }
+.link { font: inherit; font-weight: 600; background: none; border: 0; color: var(--soft); cursor: pointer; padding: 2px 8px; font-size: .85rem; text-decoration: underline; text-underline-offset: 3px; }
 #again {
   font: inherit; font-weight: 700; font-size: 1.15rem; color: var(--on-ink); background: var(--ink); border: 0;
   border-radius: 999px; padding: 14px 44px; cursor: pointer; width: min(100%, 360px);
 }
 #again:active { opacity: .8; transform: scale(.985); }
 #problem { text-align: center; }
-#footer { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; column-gap: 12px; }
-#rules { color: var(--soft); font-size: .85rem; }
-#rules[open] { flex-basis: 100%; max-width: 420px; }
-#rules summary { cursor: pointer; text-align: center; font-weight: 600; padding: 2px 8px; }
-#rules ol { padding-left: 1.4em; line-height: 1.5; }
 
 /* The paper texture over everything, blended with overlay so mid-gray leaves the colors alone. */
 #paper { position: fixed; inset: 0; z-index: 10; pointer-events: none; mix-blend-mode: overlay; }
@@ -89,3 +84,23 @@ h1 { margin: 0 0 4px; font-size: clamp(1.8rem, 7vw, 2.4rem); font-weight: 900; l
 #paper i:nth-child(3) { background: var(--grain) 0 0 / var(--texel) var(--texel); opacity: var(--grain-strength); }
 
 [hidden] { display: none !important; }
+
+/* How to play: a round button in the upper right, and a sheet that covers the screen while it's open. */
+header { position: relative; width: 100%; }
+#help-open {
+  position: absolute; top: 4px; right: 0; width: 36px; height: 36px; padding: 0; border-radius: 50%;
+  font: inherit; font-size: 1.2rem; font-weight: 700; line-height: 1; color: var(--on-ink); background: var(--ink);
+  border: 0; cursor: pointer; opacity: .8; -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+}
+#help-open:active { opacity: .6; }
+#help { position: fixed; inset: 0; z-index: 5; background: var(--paper); overflow-y: auto; overscroll-behavior: none;
+  display: flex; justify-content: center; }
+#help .sheet { width: 100%; max-width: 480px; padding: max(24px, env(safe-area-inset-top)) 24px max(24px, env(safe-area-inset-bottom)); }
+#help h2 { margin: 8px 0 16px; text-align: center; font-size: 2rem; font-weight: 900; }
+#help ol { padding-left: 1.4em; line-height: 1.5; font-size: 1.05rem; }
+#help li + li { margin-top: .6em; }
+#help-close {
+  display: block; margin: 24px auto 0; font: inherit; font-weight: 700; font-size: 1.1rem; color: var(--on-ink);
+  background: var(--ink); border: 0; border-radius: 999px; padding: 12px 40px; cursor: pointer;
+}
+#help-close:active { opacity: .8; }

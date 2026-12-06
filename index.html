@@ -5,13 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <title>Gatewind</title>
-<link rel="stylesheet" href="play.css?v=7">
+<link rel="stylesheet" href="play.css?v=8">
 </head>
 <body>
 <div id="paper" aria-hidden="true"><i></i><i></i><i></i></div>
 <main>
   <header>
     <h1>Gatewind</h1>
+    <button id="help-open" type="button" aria-label="How to play" aria-haspopup="dialog">?</button>
     <p id="status" aria-live="polite">Draw one path through every cell, in one gate and out another.</p>
   </header>
   <div id="stage"><canvas id="board" aria-label="Puzzle board"></canvas></div>
@@ -59,10 +60,10 @@
     <button id="again" type="button" hidden>Play again</button>
   </div>
   <p id="problem" hidden>This puzzle link doesn't work. Ask for a new one.</p>
-  <div id="footer">
-  <button id="restart" type="button">Start over</button>
-  <details id="rules">
-    <summary>How to play</summary>
+</main>
+<div id="help" role="dialog" aria-modal="true" aria-labelledby="help-title" hidden>
+  <div class="sheet">
+    <h2 id="help-title">How to play</h2>
     <ol>
       <li>Drag from cell to cell to draw a path. Drag back over it to erase.</li>
       <li>The path enters the room through one gate and leaves through another.</li>
@@ -71,11 +72,11 @@
       <li>Lock what you're sure of: Revert then discards only the rest. Press and hold Revert to start over.</li>
       <li>Hint takes the next logical step and explains it, and puts right a mistake it finds.</li>
     </ol>
-  </details>
+    <button id="help-close" type="button">Done</button>
   </div>
-</main>
-<script src="rules.js?v=7"></script>
-<script src="hints.js?v=7"></script>
-<script src="play.js?v=7"></script>
+</div>
+<script src="rules.js?v=8"></script>
+<script src="hints.js?v=8"></script>
+<script src="play.js?v=8"></script>
 </body>
 </html>

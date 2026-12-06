@@ -286,7 +286,12 @@ function paper() {
     const canvas = document.createElement('canvas');
     canvas.width = width;
     canvas.height = height;
-    const context = canvas.getContext('2d');
+    const help = $('help');
+  const showHelp = (on) => { help.hidden = !on; (on ? $('help-close') : $('help-open')).focus(); };
+  $('help-open').addEventListener('click', () => showHelp(true));
+  $('help-close').addEventListener('click', () => showHelp(false));
+  window.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !help.hidden) showHelp(false); });
+  const context = canvas.getContext('2d');
     const data = context.createImageData(width, height);
     for (let i = 0; i < width * height; i++) data.data.set([pixels[i], pixels[i], pixels[i], 255], i * 4);
     context.putImageData(data, 0, 0);
@@ -398,7 +403,6 @@ function start() {
     $('lock').querySelector('.caption').textContent = offersUnlock() ? 'Unlock' : 'Lock';
     for (const id of ['revert', 'lock']) $(id).classList.toggle('away', hintShowing);
     $('buttons').hidden = solved;
-    $('restart').hidden = solved;
     $('again').hidden = !solved;
     const card = $('hint-card');
     card.hidden = !hintShowing;
@@ -492,7 +496,6 @@ function start() {
     if (held === 'done') { held = null; return; }
     if (route.hasDraft) { route.revertToLocked(); changed(); }
   });
-  $('restart').addEventListener('click', askRestart);
   $('again').addEventListener('click', restart);
 
   // Takes the next logical step and explains the strategy behind it.

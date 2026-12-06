@@ -354,7 +354,19 @@ function start() {
   const sizeNow = () => ({ width: canvas.clientWidth, height: canvas.clientHeight });
   const signature = () => JSON.stringify([[...route.links].sort(), [...route.lockCounts], [...route.userWalls].sort(), [...route.userWallLockCounts], route.hintCount]);
 
+  // On a phone the room is allowed to be taller than the screen (the page scrolls), so a tall room still fills the
+  // width instead of shrinking to fit the height.
+  const stage = $('stage');
+  function fitStage() {
+    const margin = 12, wide = stage.clientWidth;
+    const cell = (wide - 2 * margin) / (puzzle.columns + 1.3);
+    const wanted = cell * (puzzle.rows + 1.3) + 2 * margin;
+    const allowed = window.innerWidth < 700 ? 2.2 * window.innerHeight : 0;
+    stage.style.minHeight = Math.max(280, Math.min(wanted, allowed)) + 'px';
+  }
+
   function render() {
+    fitStage();
     const { width, height } = sizeNow();
     const scale = window.devicePixelRatio || 1;
     if (canvas.width !== Math.round(width * scale) || canvas.height !== Math.round(height * scale)) {

@@ -282,6 +282,14 @@ class HintBoard {
 
   // MARK: Simple steps
 
+  // Why each closed side is closed, with the complete neighbors said together rather than one clause each.
+  clauses(blocked) {
+    const full = blocked.filter((s) => s.kind === 'full');
+    if (full.length < 2) return blocked.map((s) => this.clause(s));
+    const together = `the ${listOf(full.map((s) => s.direction))} purple cells are already complete`;
+    return blocked.filter((s) => s.kind !== 'full' || s === full[0]).map((s) => (s === full[0] ? together : this.clause(s)));
+  }
+
   // Why a closed side is closed, as a clause. Purple cells are the neighbors that close the side.
   clause(side) {
     switch (side.kind) {
@@ -361,7 +369,7 @@ class HintBoard {
           text = `The path already goes through the ${listOf(linked)} of the orange cell, which has just one other open side, the ${forcedSides[0].direction}, so the path has to continue that way.`;
         }
         if (blocked.length) {
-          const clauses = blocked.map((s) => this.clause(s));
+          const clauses = this.clauses(blocked);
           // Two whole clauses read better with a comma before "and" than the plain list does.
           const joined = clauses.length === 2 ? `${clauses[0]}, and ${clauses[1]}` : listOf(clauses);
           text += ' ' + joined.charAt(0).toUpperCase() + joined.slice(1) + '.';
@@ -768,8 +776,8 @@ const HintEngine = {
     // A correction explains itself.
     if (hint.isMistake) return hint;
     // Say how what it drew is shown.
-    if (hint.links.length) hint.wording += ' ' + (hint.links.length === 1 ? 'The new path is shown in teal.' : 'The new paths are shown in teal.');
-    else if (hint.walls.length) hint.wording += ' ' + (hint.walls.length === 1 ? 'The new wall is shown in teal.' : 'The new walls are shown in teal.');
+    if (hint.links.length) hint.wording += ' ' + (hint.links.length === 1 ? 'The new path is shown in green.' : 'The new paths are shown in green.');
+    else if (hint.walls.length) hint.wording += ' ' + (hint.walls.length === 1 ? 'The new wall is shown in green.' : 'The new walls are shown in green.');
     return hint;
   },
 
